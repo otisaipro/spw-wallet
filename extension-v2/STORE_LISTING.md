@@ -14,7 +14,7 @@ integration in this release.
 | Field | Value |
 |---|---|
 | **Name** (max 45) | `SPW Wallet` |
-| **Summary** (max 132) | `Self-custody wallet for the SPW network. Create or import an account, view balance, send and receive — all inside the browser.` |
+| **Summary** (max 132) | `Self-custody wallet for the SPW network. Manage multiple accounts, view balance, send and receive — all inside the browser.` |
 | **Category** | Productivity |
 | **Language** | English |
 
@@ -34,6 +34,9 @@ WHAT IT DOES
   encrypts your keys with a password using PBKDF2 (600,000 iterations) and AES-GCM.
   The encrypted vault is stored in chrome.storage.local; the password is never sent
   anywhere.
+• Manage multiple wallets — add additional wallets at any time (create-new or
+  import-from-phrase), switch between them from the header dropdown, rename or
+  remove individual wallets. All wallets share a single master password.
 • Import an existing wallet from a 12 or 24-word BIP-39 phrase.
 • Show your address with a QR code for receiving SPW.
 • Show your current balance, queried from the SPW node REST API.
@@ -192,7 +195,7 @@ Thank you!
 
 ## 10. Pre-submission final check
 
-- [ ] `manifest.json` version matches the ZIP name (1.0.0 → spw-wallet-v1.0.0.zip)
+- [ ] `manifest.json` version matches the ZIP name (1.0.1 → spw-wallet-v1.0.1.zip)
 - [ ] No `console.log` / debug prints in shipped JS
 - [ ] `PRIVACY.md` content is live at https://spw.network/privacy
 - [ ] Screenshots are 1280×800 exactly
@@ -205,3 +208,12 @@ Thank you!
   - [ ] Receive shows the correct QR
   - [ ] Send a tiny test transaction successfully
   - [ ] Activity lists the send
+  - [ ] Header dropdown lists current wallet and lets you switch
+  - [ ] Add a second wallet (create flow) — appears in dropdown + settings
+  - [ ] Add a second wallet (import flow) — same
+  - [ ] Switching wallet refreshes balance / activity for the new address
+  - [ ] Rename wallet — name updates in dropdown and settings
+  - [ ] Remove wallet — disabled when only one wallet remains
+  - [ ] Erase all wallets — wipes back to onboarding
+  - [ ] Upgrade path: install 1.0.0, create a wallet, then load 1.0.1 over it —
+        existing wallet shows up as "Wallet 1" without data loss

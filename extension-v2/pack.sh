@@ -36,6 +36,7 @@ FILES=(
   lib/ui.js
   lib/vault.js
   screens/activity.js
+  screens/add-wallet.js
   screens/home.js
   screens/onboarding.js
   screens/receive.js

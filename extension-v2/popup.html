@@ -8,10 +8,14 @@
 <body>
   <div id="app">
     <header id="app-header" class="hidden">
-      <div style="display:flex;align-items:center;gap:10px">
-        <span class="brand">SPW Wallet</span>
+      <button id="wallet-picker" class="wallet-picker" title="Switch wallet">
+        <span class="brand">SPW</span>
+        <span class="wallet-picker-name" id="wallet-picker-name">Wallet</span>
+        <svg class="wallet-picker-caret" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
         <span class="net" id="net-status" title="Connected to spw.network">MAINNET</span>
-      </div>
+      </button>
       <div style="display:flex;gap:4px">
         <button id="hdr-lock" class="lock-btn" title="Lock wallet">
           <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
@@ -21,6 +25,8 @@
         </button>
       </div>
     </header>
+
+    <div id="wallet-dropdown" class="wallet-dropdown hidden" role="menu"></div>
 
     <div id="content"></div>
 

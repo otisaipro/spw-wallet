@@ -199,6 +199,90 @@ label{font-size:.78rem;font-weight:600;color:var(--muted);display:block;margin-b
 .setting-row .arrow{color:var(--muted);font-size:1.1rem}
 .setting-row.danger .label{color:var(--red)}
 
+/* ── Wallet picker (header) ─────────────────────────── */
+.wallet-picker{
+  display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:10px;
+  background:transparent;transition:background .15s;
+}
+.wallet-picker:hover,.wallet-picker.open{background:var(--bg3)}
+.wallet-picker .brand{font-size:.78rem;font-weight:800;background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.04em}
+.wallet-picker-name{font-size:.85rem;font-weight:700;color:var(--text);
+  max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wallet-picker-caret{
+  width:12px;height:12px;color:var(--muted);stroke:currentColor;stroke-width:2.5;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s;
+}
+.wallet-picker.open .wallet-picker-caret{transform:rotate(180deg)}
+.wallet-picker .net{margin-left:6px}
+
+/* ── Wallet dropdown ────────────────────────────────── */
+.wallet-dropdown{
+  position:absolute;top:48px;left:8px;right:8px;z-index:50;
+  background:var(--bg2);border:1px solid var(--border2);border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+  max-height:340px;overflow-y:auto;padding:4px;
+  animation:fadeUp .15s ease both;
+}
+.wallet-dropdown::-webkit-scrollbar{width:0}
+.wallet-row{
+  width:100%;display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:8px;transition:background .12s;text-align:left;
+}
+.wallet-row:hover{background:var(--bg3)}
+.wallet-row.active{background:rgba(0,224,255,.06)}
+.wallet-row-main{flex:1;min-width:0}
+.wallet-row-name{font-size:.88rem;font-weight:700;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wallet-row-addr{font-size:.7rem;color:var(--muted);font-family:ui-monospace,monospace;margin-top:2px}
+.wallet-row-check{width:16px;height:16px;color:var(--cyan);stroke:currentColor;
+  stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wallet-row-add{border-top:1px solid var(--border);margin-top:4px;padding-top:12px;color:var(--cyan)}
+.wallet-row-add svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.4;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wallet-row-add span{font-size:.84rem;font-weight:700}
+
+/* ── Settings: wallets section ──────────────────────── */
+.section-label{
+  font-size:.66rem;font-weight:800;color:var(--muted);
+  letter-spacing:.08em;padding:14px 14px 6px;
+}
+.wallet-item{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:.15s;
+}
+.wallet-item:hover{background:var(--bg3)}
+.wallet-item.active{background:rgba(0,224,255,.04)}
+.wallet-item-main{flex:1;min-width:0}
+.wallet-item-name{font-size:.9rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.wallet-item-name .badge{
+  font-size:.6rem;font-weight:800;letter-spacing:.06em;
+  color:var(--cyan);background:rgba(0,224,255,.1);
+  padding:2px 6px;border-radius:4px;
+}
+.wallet-item-addr{font-size:.7rem;color:var(--muted);font-family:ui-monospace,monospace;margin-top:2px}
+.wallet-item .arrow{color:var(--muted);font-size:1.1rem}
+
+.wallet-add-btn{
+  display:flex;align-items:center;gap:8px;width:calc(100% - 28px);
+  margin:10px 14px 4px;padding:10px 12px;
+  background:var(--bg3);border:1px dashed var(--border2);border-radius:10px;
+  color:var(--cyan);font-size:.84rem;font-weight:700;transition:.15s;
+}
+.wallet-add-btn:hover{background:var(--bg4);border-color:var(--cyan)}
+.wallet-add-btn svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.4;
+  fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+.setting-row.disabled{opacity:.4;cursor:not-allowed}
+.setting-row.disabled:hover{background:transparent}
+
+.back-btn{
+  width:30px;height:30px;border-radius:8px;font-size:1.4rem;font-weight:700;
+  color:var(--muted);display:flex;align-items:center;justify-content:center;
+  transition:.15s;line-height:1;padding-bottom:3px;
+}
+.back-btn:hover{background:var(--bg3);color:var(--text)}
+
 /* ── Toast ──────────────────────────────────────────── */
 #toast{
   position:fixed;left:50%;bottom:80px;transform:translateX(-50%);
